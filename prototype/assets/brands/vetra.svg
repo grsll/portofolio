@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="vetraBg" x1="256" y1="0" x2="256" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#323740"/>
+      <stop offset="52%" stop-color="#1B1E24"/>
+      <stop offset="100%" stop-color="#101114"/>
+    </linearGradient>
+    <radialGradient id="vetraGlow" cx="50%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bladeLeft" x1="112" y1="120" x2="256" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D4DAE2"/>
+    </linearGradient>
+    <linearGradient id="bladeRight" x1="400" y1="120" x2="256" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7ECF2"/>
+      <stop offset="100%" stop-color="#9CA4B0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#vetraBg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#vetraGlow)"/>
+  <rect x="6" y="6" width="500" height="500" rx="110" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="4"/>
+  <!-- Left Machined Blade -->
+  <path d="M116 128H182L256 306L222 384L116 128Z" fill="url(#bladeLeft)"/>
+  <!-- Right Machined Blade -->
+  <path d="M396 128H330L256 306L290 384L396 128Z" fill="url(#bladeRight)"/>
+  <!-- Precision Apex Brushed Slate Chevron -->
+  <path d="M214 316L256 410L298 316L256 346L214 316Z" fill="#94A3B8"/>
+  <!-- Subtle Top Precision Calibration Tick -->
+  <rect x="242" y="128" width="28" height="14" rx="7" fill="#94A3B8"/>
+</svg>

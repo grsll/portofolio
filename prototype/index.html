@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Yoga Setyawan Purwanto | Software Engineer, Odoo ERP &amp; Security Tooling</title>
+  <meta name="description"
+    content="Portofolio interaktif Yoga Setyawan Purwanto: Vetra, Nomi, Kivlo, Noxint, Vulnex v3.0, dan Odoo 18 Enterprise.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/prototype.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <div class="studio-spotlight" id="studioSpotlight" aria-hidden="true"></div>
+  <div class="matte-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="#beranda" class="brand-mark" aria-label="Beranda Yoga Setyawan Purwanto">
+        <img src="assets/avatar.webp" alt="Yoga Setyawan" class="brand-avatar-mini">
+        <span>Yoga Setyawan</span>
+      </a>
+
+      <nav class="nav-desktop" id="desktopNav" aria-label="Navigasi utama">
+        <span class="sliding-pill" id="navSlidingPill" aria-hidden="true"></span>
+        <a href="#beranda" class="nav-item active" data-target="beranda">Beranda</a>
+        <a href="#karya" class="nav-item" data-target="karya">Proyek</a>
+        <a href="#arsip" class="nav-item" data-target="arsip">Arsip</a>
+        <a href="#keahlian" class="nav-item" data-target="keahlian">Keahlian</a>
+        <a href="#kontak" class="nav-item" data-target="kontak">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cmd-trigger" id="cmdOpenBtn" aria-label="Buka pencarian cepat">
+          <i data-lucide="search" style="width:15px;height:15px;"></i>
+          <span class="cmd-label">Cari</span>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+        <a href="preview.html" class="btn btn-icon-only" title="Studio Preview Laptop &amp; Mobile"
+          aria-label="Studio Preview Laptop dan Mobile">
+          <i data-lucide="monitor-smartphone" style="width:17px;height:17px;"></i>
+        </a>
+        <button type="button" class="btn btn-icon-only" id="themeToggle" aria-label="Ganti tema tampilan">
+          <i data-lucide="sun" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Editorial Hero + Static Quick-Jump Works Dock -->
+    <section id="beranda" class="hero-section" data-nav-section="beranda">
+      <div class="container">
+        <div class="hero-editorial">
+          <div class="hero-identity-row">
+            <div class="identity-pill">
+              <img src="assets/avatar.webp" alt="Foto Yoga Setyawan Purwanto">
+              <div class="identity-text">
+                <span class="identity-name">Yoga Setyawan Purwanto</span>
+                <span class="identity-role">Odoo Engineer @ PT Karyatama Solusindo | Jakarta</span>
+              </div>
+            </div>
+
+            <div class="hero-meta-stats" aria-label="Ringkasan angka sistem">
+              <div class="hero-stat-inline">
+                <strong data-count-to="15" data-count-suffix="+">15+</strong>
+                <span>Odoo Modules</span>
+              </div>
+              <div class="hero-stat-inline">
+                <strong data-count-to="61" data-count-suffix="">61</strong>
+                <span>Kivlo Tables</span>
+              </div>
+              <div class="hero-stat-inline">
+                <strong data-count-to="20" data-count-suffix="+">20+</strong>
+                <span>Vulnex Engines</span>
+              </div>
+            </div>
+          </div>
+
+          <h1 class="hero-display">
+            <span class="title-mask"><span class="title-line">Sistem ERP, <span class="muted-phrase">perangkat audit</span>,</span></span>
+            <span class="title-mask"><span class="title-line">dan aplikasi mobile.</span></span>
+          </h1>
+
+          <div class="hero-bottom-bar">
+            <p class="hero-lead">
+              Merancang modul Odoo 18 produksi, platform marketplace Kivlo, aplikasi Flutter offline-first Vetra dan Nomi, serta perangkat riset Python Noxint dan Vulnex.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#karya" class="btn btn-primary" data-magnetic>
+                <span>Eksplorasi Karya</span>
+                <span class="btn-capsule" aria-hidden="true">
+                  <i data-lucide="arrow-down-right" style="width:16px;height:16px;"></i>
+                </span>
+              </a>
+              <button type="button" class="btn btn-secondary" data-open-cv>
+                <i data-lucide="file-text" style="width:15px;height:15px;"></i>
+                <span>Preview CV</span>
+              </button>
+              <a href="#kontak" class="btn btn-ghost">Kontak</a>
+            </div>
+          </div>
+
+          <!-- Static Quick-Jump Works Dock (Clean, Zero Running Text) -->
+          <div class="hero-works-dock" aria-label="Akses cepat lima karya utama">
+            <a href="#stage-vetra" class="dock-work-card">
+              <div class="dock-work-top">
+                <span class="dock-work-icon"><img src="assets/brands/vetra.svg" alt="Vetra"></span>
+                <i data-lucide="arrow-up-right" class="dock-work-arrow" style="width:15px;height:15px;"></i>
+              </div>
+              <div>
+                <div class="dock-work-title">Vetra</div>
+                <div class="dock-work-cat">Flutter + Kotlin GPS</div>
+              </div>
+            </a>
+
+            <a href="#stage-nomi" class="dock-work-card">
+              <div class="dock-work-top">
+                <span class="dock-work-icon"><img src="assets/brands/nomi.svg" alt="Nomi"></span>
+                <i data-lucide="arrow-up-right" class="dock-work-arrow" style="width:15px;height:15px;"></i>
+              </div>
+              <div>
+                <div class="dock-work-title">Nomi</div>
+                <div class="dock-work-cat">Finance + ML Kit OCR</div>
+              </div>
+            </a>
+
+            <a href="#stage-kivlo" class="dock-work-card">
+              <div class="dock-work-top">
+                <span class="dock-work-icon"><img src="assets/brands/kivlo.svg" alt="Kivlo"></span>
+                <i data-lucide="arrow-up-right" class="dock-work-arrow" style="width:15px;height:15px;"></i>
+              </div>
+              <div>
+                <div class="dock-work-title">Kivlo</div>
+                <div class="dock-work-cat">Next.js + NestJS + BullMQ</div>
+              </div>
+            </a>
+
+            <a href="#stage-tools" class="dock-work-card">
+              <div class="dock-work-top">
+                <span class="dock-work-icon"><i data-lucide="radar" style="width:17px;height:17px;"></i></span>
+                <i data-lucide="arrow-up-right" class="dock-work-arrow" style="width:15px;height:15px;"></i>
+              </div>
+              <div>
+                <div class="dock-work-title">Noxint</div>
+                <div class="dock-work-cat">OSINT CLI &amp; Textual TUI</div>
+              </div>
+            </a>
+
+            <a href="#stage-tools" class="dock-work-card">
+              <div class="dock-work-top">
+                <span class="dock-work-icon"><i data-lucide="shield-check" style="width:17px;height:17px;"></i></span>
+                <i data-lucide="arrow-up-right" class="dock-work-arrow" style="width:15px;height:15px;"></i>
+              </div>
+              <div>
+                <div class="dock-work-title">Vulnex v3.0</div>
+                <div class="dock-work-cat">Security Assessment Engine</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Gallery-Grade Varied Flagship Projects -->
+    <section id="karya" class="section-block" data-nav-section="karya">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2 class="section-heading">Karya Pilihan</h2>
+            <p class="section-sub">
+              Lima produk utama dengan panggung eksplorasi berbeda: galeri layar perangkat, slider perbandingan tema, arsitektur sistem, dan runner CLI interaktif.
+            </p>
+          </div>
+          <a href="#arsip" class="btn btn-secondary">
+            <span>Arsip 12 Proyek</span>
+            <i data-lucide="arrow-down" style="width:15px;height:15px;"></i>
+          </a>
+        </div>
+
+        <div class="gallery-stack">
+          <!-- STAGE 1: VETRA (Upright Precision Dual-Phone Gallery) -->
+          <article id="stage-vetra" class="bezel-outer bezel-interactive" data-reveal>
+            <div class="bezel-inner sheen-card showcase-split">
+              <div class="showcase-copy">
+                <div class="showcase-top">
+                  <div class="showcase-brand-bar">
+                    <div class="project-badge-pair">
+                      <div class="project-logo-box"><img src="assets/brands/vetra.svg" alt="Logo Vetra"></div>
+                      <div>
+                        <h3 class="showcase-title">Vetra</h3>
+                        <div class="bento-category">Atelier Garage | Mobile &amp; Fullstack</div>
+                      </div>
+                    </div>
+                    <span class="archive-year">2026</span>
+                  </div>
+                  <p class="showcase-desc">
+                    Manajemen perawatan motor, mobil, hybrid, dan EV secara offline-first. Menggabungkan 11 pure domain engine prediksi servis, Kotlin Native Android GPS Foreground Service, Google ML Kit OCR, serta backend FastAPI 33 tabel PostgreSQL 16.
+                  </p>
+                  <div class="showcase-kpi-row">
+                    <div class="kpi-box"><div class="kpi-val">11 Engine</div><div class="kpi-key">Domain Logic</div></div>
+                    <div class="kpi-box"><div class="kpi-val">33 Tabel</div><div class="kpi-key">PostgreSQL 16</div></div>
+                    <div class="kpi-box"><div class="kpi-val">Kotlin GPS</div><div class="kpi-key">Native Service</div></div>
+                  </div>
+                  <div class="bento-tags">
+                    <span class="tag-pill">Flutter</span>
+                    <span class="tag-pill">Drift SQLite</span>
+                    <span class="tag-pill">Kotlin Native</span>
+                    <span class="tag-pill">FastAPI</span>
+                    <span class="tag-pill">Astro 5</span>
+                  </div>
+                </div>
+                <div class="showcase-actions">
+                  <div class="card-link-row">
+                    <a href="https://vpshub.my.id/vetra/" target="_blank" rel="noopener noreferrer" class="inline-action">
+                      Website Live <i data-lucide="arrow-up-right" style="width:15px;height:15px;"></i>
+                    </a>
+                    <a href="https://vpshub.my.id/vetra-api/docs" target="_blank" rel="noopener noreferrer"
+                      class="inline-action muted">OpenAPI</a>
+                  </div>
+                  <button type="button" class="btn btn-secondary" data-open-project="vetra"
+                    style="min-height:38px;padding:8px 14px;font-size:0.82rem;">
+                    <span>Studi Kasus</span>
+                    <i data-lucide="panel-right-open" style="width:14px;height:14px;"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="studio-stage" data-vetra-stage>
+                <div class="vetra-gallery-canvas">
+                  <div class="device-upright" data-parallax="14" id="vetraMainDevice">
+                    <img src="assets/screens/vetra-garage-dark.png" alt="Vetra layar utama" loading="lazy">
+                  </div>
+                  <div class="device-upright back-device" data-parallax="-10" id="vetraBackDevice">
+                    <img src="assets/screens/vetra-component-map.png" alt="Vetra layar pendukung" loading="lazy">
+                  </div>
+                </div>
+                <div class="thumb-bar" id="vetraThumbBar" role="tablist" aria-label="Pilih layar Vetra"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- STAGE 2: NOMI (Interactive Drag-Compare Light/Dark + Mode Switcher) -->
+          <article id="stage-nomi" class="bezel-outer bezel-interactive" data-reveal>
+            <div class="bezel-inner sheen-card showcase-split media-left">
+              <div class="studio-stage">
+                <div class="nomi-stage-wrap">
+                  <div class="compare-phone-bezel" id="nomiCompareBezel" data-parallax="10">
+                    <div class="compare-viewport" id="nomiCompareViewport" aria-label="Geser untuk membandingkan tema terang dan gelap Nomi">
+                      <img src="assets/screens/nomi-beranda-dark.webp" alt="Nomi Mode Gelap" class="compare-img" id="nomiBaseImg">
+                      <div class="compare-overlay" id="nomiCompareOverlay">
+                        <img src="assets/screens/nomi-beranda-light.webp" alt="Nomi Mode Terang" class="compare-img">
+                      </div>
+                      <div class="compare-divider" id="nomiCompareDivider"></div>
+                      <div class="compare-knob" id="nomiCompareKnob" aria-hidden="true">
+                        <i data-lucide="move-horizontal" style="width:15px;height:15px;"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="compare-hint" id="nomiCompareHint">
+                    <i data-lucide="sliders-horizontal" style="width:13px;height:13px;"></i>
+                    <span>Geser garis pada layar untuk bandingkan Morning Mist Light / Dark</span>
+                  </div>
+                </div>
+                <div class="thumb-bar" id="nomiModeBar" style="grid-template-columns:repeat(3,minmax(0,1fr));"
+                  role="tablist" aria-label="Pilih tampilan Nomi">
+                  <button type="button" class="thumb-btn active" data-nomi-mode="compare">Compare Light/Dark</button>
+                  <button type="button" class="thumb-btn" data-nomi-mode="rekening">Dompet Kartu</button>
+                  <button type="button" class="thumb-btn" data-nomi-mode="ocr">Scan Nota OCR</button>
+                </div>
+              </div>
+
+              <div class="showcase-copy">
+                <div class="showcase-top">
+                  <div class="showcase-brand-bar">
+                    <div class="project-badge-pair">
+                      <div class="project-logo-box"><img src="assets/brands/nomi.svg" alt="Logo Nomi"></div>
+                      <div>
+                        <h3 class="showcase-title">Nomi</h3>
+                        <div class="bento-category">Morning Mist | Personal Finance v1.1.0</div>
+                      </div>
+                    </div>
+                    <span class="archive-year">2026</span>
+                  </div>
+                  <p class="showcase-desc">
+                    Pencatat keuangan pribadi offline-first dengan identitas desain Morning Mist, pemindaian struk Google ML Kit OCR langsung di perangkat, dompet kartu fisik, sinkronisasi Google Sign-In ke FastAPI, dan portal rilis nomiapp.my.id.
+                  </p>
+                  <div class="showcase-kpi-row">
+                    <div class="kpi-box"><div class="kpi-val">ML Kit OCR</div><div class="kpi-key">Scan Nota</div></div>
+                    <div class="kpi-box"><div class="kpi-val">v1.1.0+2</div><div class="kpi-key">Signed APK</div></div>
+                    <div class="kpi-box"><div class="kpi-val">Offline</div><div class="kpi-key">SQLite + Sync</div></div>
+                  </div>
+                  <div class="bento-tags">
+                    <span class="tag-pill">Flutter</span>
+                    <span class="tag-pill">SQLite</span>
+                    <span class="tag-pill">ML Kit OCR</span>
+                    <span class="tag-pill">FL Chart</span>
+                    <span class="tag-pill">FastAPI</span>
+                    <span class="tag-pill">Astro</span>
+                  </div>
+                </div>
+                <div class="showcase-actions">
+                  <div class="card-link-row">
+                    <a href="https://nomiapp.my.id" target="_blank" rel="noopener noreferrer" class="inline-action">
+                      nomiapp.my.id <i data-lucide="arrow-up-right" style="width:15px;height:15px;"></i>
+                    </a>
+                    <a href="https://github.com/grsll/NomiApp" target="_blank" rel="noopener noreferrer"
+                      class="inline-action muted">GitHub</a>
+                  </div>
+                  <button type="button" class="btn btn-secondary" data-open-project="nomi"
+                    style="min-height:38px;padding:8px 14px;font-size:0.82rem;">
+                    <span>Studi Kasus</span>
+                    <i data-lucide="panel-right-open" style="width:14px;height:14px;"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- STAGE 3: KIVLO (Full-Width Horizontal Architecture Stage with Sliding Pill) -->
+          <article id="stage-kivlo" class="bezel-outer bezel-interactive" data-reveal>
+            <div class="bezel-inner sheen-card kivlo-full-inner">
+              <div class="kivlo-header-split">
+                <div>
+                  <div class="project-badge-pair" style="margin-bottom:10px;">
+                    <div class="project-logo-box"><img src="assets/brands/kivlo.svg" alt="Logo Kivlo"></div>
+                    <div>
+                      <h3 class="showcase-title">Kivlo</h3>
+                      <div class="bento-category">All-in-One Digital Marketplace &amp; AI Gateway | 2026</div>
+                    </div>
+                  </div>
+                  <p class="showcase-desc" style="max-width:68ch;">
+                    Marketplace digital fullstack berbasis Next.js 15 dan NestJS 11 modular monolith dengan 61 tabel PostgreSQL 16, antrean fulfillment Redis + BullMQ, enkripsi AES-256-GCM, serta 21 skenario uji E2E QA.
+                  </p>
+                </div>
+
+                <div class="kivlo-tab-rail" id="kivloTabRail" role="tablist" aria-label="Layer arsitektur Kivlo">
+                  <span class="sliding-pill" id="kivloSlidingPill" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <div class="kivlo-stage-grid">
+                <div class="kivlo-visual-well">
+                  <img src="assets/screens/kivlo-marketplace.webp" alt="Visual 3D Kivlo" id="kivloStageImg">
+                </div>
+                <div class="kivlo-detail-pane">
+                  <div id="kivloLayerList" style="display:flex;flex-direction:column;gap:10px;"></div>
+                  <div class="bento-tags" style="margin-top:4px;">
+                    <span class="tag-pill">Next.js 15</span>
+                    <span class="tag-pill">NestJS 11</span>
+                    <span class="tag-pill">Prisma 6</span>
+                    <span class="tag-pill">PostgreSQL 16</span>
+                    <span class="tag-pill">Redis + BullMQ</span>
+                    <span class="tag-pill">Docker Compose</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase-actions">
+                <div class="card-link-row">
+                  <a href="https://vpshub.my.id/kivlo" target="_blank" rel="noopener noreferrer" class="inline-action">
+                    Storefront Staging <i data-lucide="arrow-up-right" style="width:15px;height:15px;"></i>
+                  </a>
+                  <a href="https://vpshub.my.id/kivlo/admin" target="_blank" rel="noopener noreferrer"
+                    class="inline-action muted">Admin Panel</a>
+                </div>
+                <button type="button" class="btn btn-secondary" data-open-project="kivlo"
+                  style="min-height:38px;padding:8px 14px;font-size:0.82rem;">
+                  <span>Studi Kasus</span>
+                  <i data-lucide="panel-right-open" style="width:14px;height:14px;"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- STAGE 4 & 5: NOXINT + VULNEX (Side-by-Side Precision Instrument Panels) -->
+          <div id="stage-tools" class="tools-duo-grid">
+            <!-- NOXINT -->
+            <article class="bezel-outer bezel-interactive" data-reveal>
+              <div class="bezel-inner sheen-card tool-panel-inner" data-cli-stage="noxint">
+                <div class="showcase-top">
+                  <div class="showcase-brand-bar">
+                    <div class="project-badge-pair">
+                      <div class="project-logo-box"><i data-lucide="radar" style="width:20px;height:20px;"></i></div>
+                      <div>
+                        <h3 class="showcase-title" style="font-size:1.45rem;">Noxint</h3>
+                        <div class="bento-category">OSINT CLI &amp; Textual TUI</div>
+                      </div>
+                    </div>
+                    <span class="archive-year">2026</span>
+                  </div>
+                  <p class="showcase-desc">
+                    Toolkit riset data terbuka berbasis Python asinkron: 109+ sumber publik, lookup HLR lokal 2.378 prefix, audit DNS/TLS, SQLite NEW/GONE diff, dan grafik Mermaid.
+                  </p>
+                  <div class="stage-pill-group" role="tablist" aria-label="Pilih simulasi Noxint"></div>
+                  <div class="cli-runner-box">
+                    <div class="cli-runner-head">
+                      <span>noxint-cli</span>
+                      <button type="button" class="cli-run-btn" data-replay-cli>
+                        <i data-lucide="play" style="width:11px;height:11px;"></i> Jalankan
+                      </button>
+                    </div>
+                    <div class="cli-runner-body"></div>
+                  </div>
+                </div>
+                <div class="showcase-actions">
+                  <div class="bento-tags">
+                    <span class="tag-pill">Python</span>
+                    <span class="tag-pill">Textual TUI</span>
+                    <span class="tag-pill">SQLite Diff</span>
+                  </div>
+                  <button type="button" class="inline-action" data-open-project="noxint">
+                    Detail <i data-lucide="panel-right-open" style="width:14px;height:14px;"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- VULNEX v3.0 -->
+            <article class="bezel-outer bezel-interactive" data-reveal data-reveal-delay="1">
+              <div class="bezel-inner sheen-card tool-panel-inner" data-cli-stage="vulnex">
+                <div class="showcase-top">
+                  <div class="showcase-brand-bar">
+                    <div class="project-badge-pair">
+                      <div class="project-logo-box"><i data-lucide="shield-check" style="width:20px;height:20px;"></i></div>
+                      <div>
+                        <h3 class="showcase-title" style="font-size:1.45rem;">Vulnex v3.0</h3>
+                        <div class="bento-category">Security Assessment Engine</div>
+                      </div>
+                    </div>
+                    <span class="archive-year">2026</span>
+                  </div>
+                  <p class="showcase-desc">
+                    Platform audit keamanan web 20+ modul Python untuk pengujian berizin: mode read-only (--safe), Playwright SPA analyzer, pure-Python ML filter, dan ekspor SARIF 2.1.0.
+                  </p>
+                  <div class="stage-pill-group" role="tablist" aria-label="Pilih simulasi Vulnex"></div>
+                  <div class="cli-runner-box">
+                    <div class="cli-runner-head">
+                      <span>vulnex-v3</span>
+                      <button type="button" class="cli-run-btn" data-replay-cli>
+                        <i data-lucide="play" style="width:11px;height:11px;"></i> Jalankan
+                      </button>
+                    </div>
+                    <div class="cli-runner-body"></div>
+                  </div>
+                </div>
+                <div class="showcase-actions">
+                  <div class="bento-tags">
+                    <span class="tag-pill">20+ Engine</span>
+                    <span class="tag-pill">Pure ML</span>
+                    <span class="tag-pill">SARIF 2.1</span>
+                  </div>
+                  <button type="button" class="inline-action" data-open-project="vulnex">
+                    Detail <i data-lucide="panel-right-open" style="width:14px;height:14px;"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Editorial Archive Index with Physics Sliding Filter Pill -->
+    <section id="arsip" class="section-block" data-nav-section="arsip">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2 class="section-heading">Arsip Proyek Lengkap</h2>
+            <p class="section-sub">
+              Odoo 18 Enterprise Suite (cdn_*), VPS Hub Mobile, LaundryTrack SaaS, Scanner Odoo Mobile, Website Catalog CRM, USFRAME, serta proyek mobile lainnya.
+            </p>
+          </div>
+          <span class="bento-category" id="archiveCount">12 proyek ditampilkan</span>
+        </div>
+
+        <div class="archive-controls" data-reveal>
+          <div class="filter-pills" id="archiveFilterRail" role="tablist" aria-label="Filter kategori proyek">
+            <span class="sliding-pill" id="filterSlidingPill" aria-hidden="true"></span>
+            <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+            <button type="button" class="filter-btn" data-filter="security">Security &amp; OSINT</button>
+            <button type="button" class="filter-btn" data-filter="mobile">Mobile Flutter</button>
+            <button type="button" class="filter-btn" data-filter="web">Web &amp; Fullstack</button>
+            <button type="button" class="filter-btn" data-filter="erp">Odoo ERP</button>
+          </div>
+          <div class="search-wrap">
+            <i data-lucide="search" style="width:16px;height:16px;"></i>
+            <input type="search" id="archiveSearch" class="archive-search"
+              placeholder="Cari noxint, vulnex, odoo, flutter..." aria-label="Cari proyek">
+          </div>
+        </div>
+
+        <div class="archive-index-list" id="archiveGrid" data-reveal></div>
+        <div class="archive-empty" id="archiveEmpty">
+          Tidak ada proyek yang sesuai dengan kata kunci tersebut.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Engineering Capabilities & Timeline -->
+    <section id="keahlian" class="section-block" data-nav-section="keahlian">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2 class="section-heading">Keahlian &amp; Arsitektur</h2>
+            <p class="section-sub">
+              Telusuri fokus rekayasa per domain beserta implementasi nyatanya.
+            </p>
+          </div>
+        </div>
+
+        <div class="craft-layout" data-reveal>
+          <div class="craft-nav" role="tablist" aria-label="Domain keahlian teknis">
+            <button type="button" class="craft-tab active" data-domain="erp" role="tab" aria-selected="true">
+              <div>
+                <div class="craft-tab-title">Odoo ERP &amp; Enterprise</div>
+                <div class="craft-tab-sub">v16/v18, ORM, PostgreSQL, QWeb</div>
+              </div>
+              <i data-lucide="chevron-right" style="width:17px;height:17px;"></i>
+            </button>
+            <button type="button" class="craft-tab" data-domain="security" role="tab" aria-selected="false">
+              <div>
+                <div class="craft-tab-title">Security &amp; OSINT Tooling</div>
+                <div class="craft-tab-sub">Modular Audit, Textual TUI, Pure ML</div>
+              </div>
+              <i data-lucide="chevron-right" style="width:17px;height:17px;"></i>
+            </button>
+            <button type="button" class="craft-tab" data-domain="mobile" role="tab" aria-selected="false">
+              <div>
+                <div class="craft-tab-title">Mobile Flutter &amp; Kotlin</div>
+                <div class="craft-tab-sub">Offline-First, GPS Service, ML Kit OCR</div>
+              </div>
+              <i data-lucide="chevron-right" style="width:17px;height:17px;"></i>
+            </button>
+            <button type="button" class="craft-tab" data-domain="fullstack" role="tab" aria-selected="false">
+              <div>
+                <div class="craft-tab-title">Fullstack Web &amp; Docker</div>
+                <div class="craft-tab-sub">Next.js, NestJS, FastAPI, Redis, Nginx</div>
+              </div>
+              <i data-lucide="chevron-right" style="width:17px;height:17px;"></i>
+            </button>
+          </div>
+
+          <div class="bezel-outer">
+            <div class="bezel-inner craft-panel-inner">
+              <div class="craft-panel-head">
+                <h3 class="craft-panel-title" id="craftTitle">Odoo ERP &amp; Sistem Enterprise</h3>
+                <span class="spec-chip" id="craftBadge">Produksi @ PT Karyatama Solusindo</span>
+              </div>
+              <p class="showcase-desc" id="craftDesc"></p>
+              <div class="craft-points" id="craftPoints"></div>
+              <div class="craft-proof-row">
+                <span class="bento-category">Implementasi terkait:</span>
+                <div id="craftProofs" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-split" style="margin-top: clamp(44px, 6vh, 72px);">
+          <div data-reveal>
+            <h3 class="section-heading" style="font-size:clamp(1.4rem,2.3vw,1.8rem);margin-bottom:20px;">
+              Perjalanan Karier &amp; Pendidikan
+            </h3>
+            <div class="timeline-track" id="timelineTrack">
+              <div class="timeline-rail-bg" aria-hidden="true"></div>
+              <div class="timeline-rail-fill" id="timelineRailFill" aria-hidden="true"></div>
+
+              <div class="timeline-node">
+                <div class="timeline-meta">
+                  <div class="timeline-role">Odoo Developer</div>
+                  <span class="timeline-period">2025 - Sekarang</span>
+                </div>
+                <div class="timeline-org">PT Karyatama Solusindo | Jakarta</div>
+                <p class="timeline-desc">
+                  Merancang dan memelihara modul kustom Odoo 18 produksi: manajemen aset, proyek EPC, tier validation approval bertingkat, pengadaan, cost control, dan integrasi API klien.
+                </p>
+              </div>
+
+              <div class="timeline-node">
+                <div class="timeline-meta">
+                  <div class="timeline-role">Independent Product &amp; Security Builder</div>
+                  <span class="timeline-period">2025 - 2026</span>
+                </div>
+                <div class="timeline-org">Vetra, Nomi, Kivlo, Noxint, Vulnex</div>
+                <p class="timeline-desc">
+                  Mengembangkan perangkat audit dan riset Python/TUI, marketplace multi-service Docker, serta aplikasi Flutter offline-first lengkap dengan backend FastAPI dan pipeline rilis mandiri.
+                </p>
+              </div>
+
+              <div class="timeline-node">
+                <div class="timeline-meta">
+                  <div class="timeline-role">Mobile Engineering &amp; Backend Exploration</div>
+                  <span class="timeline-period">2023 - 2025</span>
+                </div>
+                <div class="timeline-org">Flutter Clean Architecture &amp; Odoo ORM</div>
+                <p class="timeline-desc">
+                  Pendalaman PostgreSQL query optimization, Odoo ORM inheritance, state management Riverpod, SQLite offline-first, dan aplikasi mobile lapangan.
+                </p>
+              </div>
+
+              <div class="timeline-node">
+                <div class="timeline-meta">
+                  <div class="timeline-role">SMKN 12 Malang</div>
+                  <span class="timeline-period">2023 - 2026</span>
+                </div>
+                <div class="timeline-org">Pengembangan Perangkat Lunak &amp; Gim (PPLG)</div>
+                <p class="timeline-desc">
+                  Fondasi rekayasa perangkat lunak, basis data relasional, pemrograman terstruktur, serta pengembangan aplikasi web dan mobile.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bezel-outer" data-reveal data-reveal-delay="1">
+            <div class="bezel-inner bio-card-inner">
+              <h3 class="showcase-title" style="font-size:1.35rem;">Prinsip Rekayasa</h3>
+              <p class="showcase-desc">
+                Fokus pada kode yang mudah dirawat lintas versi, perilaku data yang terukur, serta antarmuka responsif tanpa ornamen yang menghambat alur kerja pengguna.
+              </p>
+              <p class="showcase-desc">
+                Dari optimasi query PostgreSQL pada sistem ERP enterprise hingga aplikasi Flutter offline-first dan tooling audit Python, setiap sistem dibangun agar cepat diverifikasi dan siap produksi.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px;">
+                <button type="button" class="btn btn-secondary" data-open-cv>
+                  <i data-lucide="file-text" style="width:15px;height:15px;"></i>
+                  <span>Preview CV</span>
+                </button>
+                <a href="assets/yoga_setyawan_cv.pdf" download="CV_Yoga_Setyawan_Purwanto.pdf" class="btn btn-ghost">
+                  <i data-lucide="download" style="width:15px;height:15px;"></i>
+                  <span>Unduh PDF</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact Section -->
+    <section id="kontak" class="section-block" data-nav-section="kontak">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2 class="section-heading">Diskusi Proyek</h2>
+            <p class="section-sub">
+              Terbuka untuk kebutuhan modul Odoo ERP, aplikasi Flutter offline-first, arsitektur web fullstack, maupun kolaborasi perangkat audit.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid" data-reveal>
+          <div class="bezel-outer">
+            <div class="bezel-inner contact-info-inner">
+              <div>
+                <h3 class="showcase-title" style="font-size:1.3rem;margin-bottom:6px;">Kanal Langsung</h3>
+                <p class="showcase-desc">Respons tercepat melalui WhatsApp atau email langsung di zona waktu WIB (UTC+7).</p>
+              </div>
+
+              <div class="channel-list">
+                <div class="channel-card">
+                  <div>
+                    <div class="channel-label">Email</div>
+                    <a href="mailto:astdnn48@gmail.com" class="channel-value">astdnn48@gmail.com</a>
+                  </div>
+                  <button type="button" class="btn btn-secondary" data-copy-email="astdnn48@gmail.com"
+                    style="min-height:36px;padding:6px 12px;font-size:0.8rem;">
+                    <i data-lucide="copy" style="width:14px;height:14px;"></i>
+                    <span>Salin</span>
+                  </button>
+                </div>
+
+                <div class="channel-card">
+                  <div>
+                    <div class="channel-label">WhatsApp</div>
+                    <a href="https://wa.me/6282233457234" target="_blank" rel="noopener noreferrer"
+                      class="channel-value">+62 822 3345 7234</a>
+                  </div>
+                  <a href="https://wa.me/6282233457234" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-secondary" style="min-height:36px;padding:6px 12px;font-size:0.8rem;">
+                    <i data-lucide="message-circle" style="width:14px;height:14px;"></i>
+                    <span>Chat</span>
+                  </a>
+                </div>
+
+                <div class="channel-card">
+                  <div>
+                    <div class="channel-label">Lokasi</div>
+                    <div class="channel-value">Jakarta, Indonesia (WIB)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="footer-links" style="padding-top:4px;">
+                <a href="https://github.com/grsll" target="_blank" rel="noopener noreferrer" class="inline-action">
+                  GitHub <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/yoga-setyawan-work/" target="_blank" rel="noopener noreferrer"
+                  class="inline-action">
+                  LinkedIn <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
+                </a>
+                <a href="https://www.instagram.com/yoga__setyawan/" target="_blank" rel="noopener noreferrer"
+                  class="inline-action">
+                  Instagram <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="bezel-outer">
+            <div class="bezel-inner contact-form-inner">
+              <h3 class="showcase-title" style="font-size:1.3rem;">Kirim Pesan</h3>
+              <div id="contactStatus" class="form-status" role="status" aria-live="polite"></div>
+              <form id="contactForm" class="form-stack" novalidate>
+                <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off">
+
+                <div class="field-group">
+                  <label for="contactName" class="field-label">Nama Lengkap</label>
+                  <input type="text" id="contactName" name="name" class="field-input" placeholder="Nama Anda" required>
+                </div>
+
+                <div class="field-group">
+                  <label for="contactEmail" class="field-label">Alamat Email</label>
+                  <input type="email" id="contactEmail" name="email" class="field-input" placeholder="nama@domain.com"
+                    required>
+                </div>
+
+                <div class="field-group">
+                  <label for="contactMessage" class="field-label">Ringkasan Kebutuhan</label>
+                  <textarea id="contactMessage" name="message" class="field-input"
+                    placeholder="Ceritakan sistem, target jadwal, atau ruang lingkup proyek..." required></textarea>
+                </div>
+
+                <div>
+                  <button type="submit" class="btn btn-primary" data-magnetic>
+                    <span>Kirim Pesan</span>
+                    <span class="btn-capsule" aria-hidden="true">
+                      <i data-lucide="send" style="width:14px;height:14px;"></i>
+                    </span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>&copy; 2026 Yoga Setyawan Purwanto.</span>
+      <div class="footer-links">
+        <a href="preview.html">Studio Preview Laptop &amp; Mobile</a>
+        <a href="https://github.com/grsll" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/yoga-setyawan-work/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Floating Dock (< 768px) -->
+  <nav class="mobile-dock" aria-label="Navigasi cepat mobile">
+    <button type="button" class="dock-btn active" data-target="beranda">
+      <i data-lucide="home" style="width:18px;height:18px;"></i>
+      <span>Beranda</span>
+    </button>
+    <button type="button" class="dock-btn" data-target="karya">
+      <i data-lucide="layers" style="width:18px;height:18px;"></i>
+      <span>Proyek</span>
+    </button>
+    <button type="button" class="dock-btn" data-target="arsip">
+      <i data-lucide="folder-git-2" style="width:18px;height:18px;"></i>
+      <span>Arsip</span>
+    </button>
+    <button type="button" class="dock-btn" data-target="kontak">
+      <i data-lucide="mail" style="width:18px;height:18px;"></i>
+      <span>Kontak</span>
+    </button>
+    <button type="button" class="dock-btn" data-target="cmd">
+      <i data-lucide="search" style="width:18px;height:18px;"></i>
+      <span>Cari</span>
+    </button>
+  </nav>
+
+  <!-- Slide-Over Case Study Inspector Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <div>
+        <h2 class="showcase-title" id="drawerTitle" style="font-size:1.3rem;">Detail Proyek</h2>
+        <div class="bento-category" id="drawerMeta">Kategori | 2026</div>
+      </div>
+      <button type="button" class="btn btn-icon-only" id="drawerClose" aria-label="Tutup panel detail">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-label="Pencarian cepat proyek dan navigasi">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <i data-lucide="search" style="width:18px;height:18px;color:var(--ink-muted);flex-shrink:0;"></i>
+        <input type="text" id="cmdInput" class="cmd-input"
+          placeholder="Ketik nama proyek (noxint, vulnex, kivlo, vetra, nomi) atau aksi..." autocomplete="off">
+        <span class="kbd-hint">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- CV PDF Modal -->
+  <div class="modal-backdrop" id="cvModal" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-label="Preview CV Yoga Setyawan Purwanto">
+    <div class="cv-dialog">
+      <div class="drawer-header">
+        <div>
+          <div class="showcase-title" style="font-size:1.05rem;">CV Yoga Setyawan Purwanto</div>
+          <div class="bento-category">Dokumen PDF</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a href="assets/yoga_setyawan_cv.pdf" download="CV_Yoga_Setyawan_Purwanto.pdf" class="btn btn-secondary"
+            style="min-height:36px;padding:6px 12px;font-size:0.8rem;">
+            <i data-lucide="download" style="width:14px;height:14px;"></i>
+            <span>Unduh</span>
+          </a>
+          <button type="button" class="btn btn-icon-only" id="cvCloseBtn" aria-label="Tutup preview CV">
+            <i data-lucide="x" style="width:18px;height:18px;"></i>
+          </button>
+        </div>
+      </div>
+      <iframe id="cvFrame" class="cv-frame" title="Preview PDF CV"></iframe>
+    </div>
+  </div>
+
+  <script src="js/projects-data.js"></script>
+  <script src="js/prototype.js"></script>
+</body>
+
+</html>

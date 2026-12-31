@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Preview Laptop &amp; Mobile | Portofolio Yoga Setyawan</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg: #111215;
+      --surface: #181A1F;
+      --border: rgba(236, 238, 242, 0.10);
+      --ink: #ECEEF2;
+      --muted: #8E939E;
+      --accent: #C5CAD4;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      background: rgba(20, 25, 34, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .toolbar-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: rgba(197, 202, 212, 0.10);
+      border: 1px solid rgba(197, 202, 212, 0.22);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .mode-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #0B0D11;
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 220ms var(--ease);
+    }
+
+    .mode-btn:hover {
+      color: var(--ink);
+    }
+
+    .mode-btn.active {
+      background: #F2F5F8;
+      color: #0B0D11;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.82rem;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 180ms var(--ease);
+    }
+
+    .action-btn:hover {
+      border-color: rgba(236, 238, 242, 0.34);
+    }
+
+    .stage {
+      flex: 1;
+      padding: 24px 20px 36px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .device-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 280ms var(--ease), transform 320ms var(--ease);
+    }
+
+    .device-column.hidden {
+      display: none;
+    }
+
+    .device-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Laptop Frame */
+    .laptop-shell {
+      background: #1B212C;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 10px 10px 14px;
+      box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.75);
+      max-width: 100%;
+    }
+
+    .laptop-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 8px 10px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+    }
+
+    .laptop-screen {
+      width: min(1140px, calc(100vw - 64px));
+      height: min(740px, calc(100dvh - 150px));
+      border-radius: 12px;
+      overflow: hidden;
+      background: #EFEFF1;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    body.split-mode .laptop-screen {
+      width: min(880px, calc(100vw - 470px));
+    }
+
+    /* Mobile Frame */
+    .mobile-shell {
+      background: #1B212C;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 42px;
+      padding: 12px;
+      box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.78);
+    }
+
+    .mobile-notch {
+      width: 108px;
+      height: 18px;
+      background: #0D1015;
+      border-radius: 999px;
+      margin: 0 auto 8px;
+    }
+
+    .mobile-screen {
+      width: 390px;
+      height: min(760px, calc(100dvh - 155px));
+      border-radius: 30px;
+      overflow: hidden;
+      background: #EFEFF1;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 1100px) {
+      body.split-mode .laptop-screen {
+        width: min(860px, calc(100vw - 48px));
+      }
+    }
+
+    @media (max-width: 440px) {
+      .mobile-screen {
+        width: calc(100vw - 48px);
+      }
+    }
+  </style>
+</head>
+
+<body class="split-mode">
+  <header class="toolbar">
+    <div class="toolbar-title">
+      <span>Preview Prototype Portofolio</span>
+      <span class="toolbar-badge">Laptop + Mobile</span>
+    </div>
+
+    <div class="mode-group" role="tablist" aria-label="Pilih mode perangkat">
+      <button type="button" class="mode-btn active" data-mode="split">
+        <i data-lucide="columns-2" style="width:15px;height:15px;"></i>
+        <span>Split Laptop + Mobile</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="laptop">
+        <i data-lucide="laptop" style="width:15px;height:15px;"></i>
+        <span>Laptop</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="mobile">
+        <i data-lucide="smartphone" style="width:15px;height:15px;"></i>
+        <span>Mobile (390px)</span>
+      </button>
+    </div>
+
+    <div class="toolbar-right">
+      <button type="button" class="action-btn" id="syncThemeBtn">
+        <i data-lucide="contrast" style="width:15px;height:15px;"></i>
+        <span id="syncThemeLabel">Mode Abu Terang</span>
+      </button>
+      <a href="index.html" class="action-btn">
+        <i data-lucide="maximize-2" style="width:15px;height:15px;"></i>
+        <span>Buka Penuh</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="device-column" id="laptopCol">
+      <div class="device-caption">
+        <i data-lucide="laptop" style="width:14px;height:14px;"></i>
+        <span>Tampilan Laptop (Desktop Responsive)</span>
+      </div>
+      <div class="laptop-shell">
+        <div class="laptop-bar">
+          <span>yoga.setyawan / prototype</span>
+          <span>16:10 Viewport</span>
+        </div>
+        <div class="laptop-screen">
+          <iframe id="laptopFrame" src="index.html?theme=dark" title="Preview Portofolio Laptop"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="device-column" id="mobileCol">
+      <div class="device-caption">
+        <i data-lucide="smartphone" style="width:14px;height:14px;"></i>
+        <span>Tampilan Mobile (390 x 844 + Bottom Dock)</span>
+      </div>
+      <div class="mobile-shell">
+        <div class="mobile-notch" aria-hidden="true"></div>
+        <div class="mobile-screen">
+          <iframe id="mobileFrame" src="index.html?theme=dark" title="Preview Portofolio Mobile"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      const laptopCol = document.getElementById('laptopCol');
+      const mobileCol = document.getElementById('mobileCol');
+      const laptopFrame = document.getElementById('laptopFrame');
+      const mobileFrame = document.getElementById('mobileFrame');
+      const syncThemeBtn = document.getElementById('syncThemeBtn');
+      const syncThemeLabel = document.getElementById('syncThemeLabel');
+      let currentTheme = 'dark';
+
+      function setMode(mode) {
+        modeBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-mode') === mode));
+        document.body.classList.toggle('split-mode', mode === 'split');
+        laptopCol.classList.toggle('hidden', mode === 'mobile');
+        mobileCol.classList.toggle('hidden', mode === 'laptop');
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.getAttribute('data-mode')));
+      });
+
+      if (syncThemeBtn) {
+        syncThemeBtn.addEventListener('click', () => {
+          currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          syncThemeLabel.textContent = currentTheme === 'dark' ? 'Mode Abu Terang' : 'Mode Abu Gelap';
+          [laptopFrame, mobileFrame].forEach((frame) => {
+            if (frame && frame.contentWindow) {
+              frame.contentWindow.postMessage({ type: 'SET_THEME', theme: currentTheme }, '*');
+            }
+          });
+        });
+      }
+
+      if (window.lucide) {
+        window.lucide.createIcons({ attrs: { 'stroke-width': 1.75 } });
+      }
+    })();
+  </script>
+</body>
+
+</html>
